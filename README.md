@@ -113,6 +113,40 @@ Para iniciar o backend fora do modo de desenvolvimento:
 npm start --prefix backend
 ```
 
+## Execução local com Docker
+
+Requer Docker Engine/Desktop com Docker Compose v2:
+
+```powershell
+Copy-Item .env.docker.example .env.docker
+# Edite .env.docker e substitua as senhas e o JWT_SECRET.
+docker compose --env-file .env.docker up --build -d
+```
+
+Abra <http://localhost:8080>. Para acompanhar os serviços:
+
+```powershell
+docker compose --env-file .env.docker logs -f
+```
+
+O MySQL usa um volume persistente. `docker compose down` mantém os dados;
+`docker compose down -v` os apaga. Faça backups regulares:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\backup-database.ps1
+```
+
+Uma restauração substitui tabelas existentes e exige confirmação explícita:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\restore-database.ps1 `
+  -BackupPath .\backups\burgerflow-AAAAMMDD-HHMMSS.sql -ConfirmOverwrite
+```
+
+O Compose é uma base para execução local; antes de expor a aplicação na
+internet, configure segredos fortes, `CORS_ORIGINS` com o domínio real e TLS
+em um proxy reverso.
+
 ## Testes e validações
 
 Testes automatizados do backend:

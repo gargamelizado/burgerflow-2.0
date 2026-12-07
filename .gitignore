@@ -13,3 +13,5 @@ frontend/doc/comentario_frontend.md
 ESTABILIDADE_SISTEMA.txt
 /doc
 node_modules/
+.env.docker
+backups/

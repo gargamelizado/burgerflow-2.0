@@ -1,0 +1,46 @@
+project:
+  scope_path: "."
+  loc: 11986
+  languages: [javascript, java]
+  git: true
+  structure:
+    backend: "Server-side API and business logic"
+    frontend: "Browser application and client-side API integration"
+    databases: "Database assets and schema resources"
+    scripts: "Operational scripts"
+    doc: "Project documentation"
+  notes: "Existing full-stack Burgerflow application; requested work completes procurement, finance, multi-branch, integrations, reporting, and validation capabilities."
+
+assessment:
+  change_type: upgrade
+  rationale: |
+    Brownfield in-place system completion across existing backend and frontend modules.
+    No framework or runtime migration is requested; the available classification is
+    upgrade, although the actual work is additive capability implementation.
+  transformations:
+    - fromStack: "Existing JavaScript full-stack application"
+      fromStackVersion: "Not specified"
+      toStack: "Existing JavaScript full-stack application"
+      toStackVersion: "No stack change"
+  grouping_needed: false
+  deep_planning: true
+
+progress_sync:
+  run_id: 22e1d8f2-e40a-4853-8e43-94d6bfa74eef
+  grouping_mode: none
+  execution_mode:
+  plan_start_time: "2026-12-07T01:44:26Z"
+  plan_completed_time:
+  execution_start_time:
+  execution_completed_time:
+  validation_start_time:
+  validation_completed_time:
+  total_phases: 5
+  completed_phases: 1
+  total_modules: 2
+  completed_modules: 0
+  total_tasks: 10
+  completed_tasks: 3
+  total_commits: 0
+  build_verified: false
+  test_verified: false

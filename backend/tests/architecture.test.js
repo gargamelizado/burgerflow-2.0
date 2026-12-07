@@ -77,9 +77,11 @@ test('login rejects invalid request payloads before calling the service', async 
 });
 
 test('login rate limiter blocks repeated attempts from the same client', async () => {
-  authService.login = async ({ email }) => {
+  authService.login = async () => {
     loginCalls += 1;
-    return { usuario: { email } };
+    const error = new Error('Credenciais inválidas.');
+    error.statusCode = 401;
+    throw error;
   };
 
   const statuses = [];
@@ -93,7 +95,7 @@ test('login rate limiter blocks repeated attempts from the same client', async (
   }
 
   assert.ok(statuses.includes(429));
-  assert.ok(statuses.includes(200));
+  assert.ok(statuses.includes(401));
 });
 
 test('role authorization rejects a user outside the permitted roles', () => {
@@ -219,6 +221,14 @@ test('database migrations are recorded and not executed twice', async () => {
   const executedStatements = [];
   const connection = {
     async query(sql, values = []) {
+      if (sql.includes('SELECT GET_LOCK')) {
+        return [[{ acquired: 1 }]];
+      }
+
+      if (sql.includes('SELECT RELEASE_LOCK')) {
+        return [[{ released: 1 }]];
+      }
+
       if (sql.includes('SELECT filename FROM schema_migrations')) {
         return [[...applied].map((filename) => ({ filename }))];
       }

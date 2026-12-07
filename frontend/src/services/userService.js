@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3006/api';
+import { API_URL } from '../config/api';
 
 const getToken = () => localStorage.getItem('token');
 
