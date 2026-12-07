@@ -3,13 +3,13 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in docker/.env}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-burger_flow_2_0}
       MYSQL_USER: ${MYSQL_USER:-burgerflow}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in docker/.env}
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./databases/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ../databases/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
     healthcheck:
       test:
         [
@@ -24,8 +24,8 @@ services:
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: docker/backend.Dockerfile
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -33,9 +33,9 @@ services:
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: ${MYSQL_USER:-burgerflow}
-      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in docker/.env}
       DB_NAME: ${MYSQL_DATABASE:-burger_flow_2_0}
-      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.docker}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in docker/.env}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
     depends_on:
       db:
@@ -57,8 +57,8 @@ services:
 
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
       args:
         VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped

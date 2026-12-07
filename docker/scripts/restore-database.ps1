@@ -6,15 +6,18 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repositoryRoot = Split-Path -Parent $PSScriptRoot
-$environmentFile = Join-Path $repositoryRoot '.env.docker'
+$repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$environmentFile = Join-Path $PSScriptRoot '..\.env'
+$environmentFile = [System.IO.Path]::GetFullPath($environmentFile)
+$composeFile = Join-Path $PSScriptRoot '..\compose.yaml'
+$composeFile = [System.IO.Path]::GetFullPath($composeFile)
 
 if (-not $ConfirmOverwrite) {
   throw 'A restauração substitui tabelas existentes. Revise o backup e execute novamente com -ConfirmOverwrite.'
 }
 
 if (-not (Test-Path $environmentFile)) {
-  throw 'Crie .env.docker a partir de .env.docker.example antes de executar a restauração.'
+  throw 'Crie docker\.env a partir de docker\.env.example antes de executar a restauração.'
 }
 
 $resolvedBackupPath = (Resolve-Path $BackupPath).Path
@@ -28,7 +31,7 @@ if ((Get-Item $resolvedBackupPath).Length -eq 0) {
 function Invoke-Compose {
   param([string[]]$Arguments)
 
-  & docker compose --env-file $environmentFile @Arguments
+  & docker compose --env-file $environmentFile -f $composeFile @Arguments
   if ($LASTEXITCODE -ne 0) {
     throw "docker compose falhou com código $LASTEXITCODE."
   }

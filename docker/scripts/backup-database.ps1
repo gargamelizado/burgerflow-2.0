@@ -3,17 +3,20 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repositoryRoot = Split-Path -Parent $PSScriptRoot
-$environmentFile = Join-Path $repositoryRoot '.env.docker'
+$repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$environmentFile = Join-Path $PSScriptRoot '..\.env'
+$environmentFile = [System.IO.Path]::GetFullPath($environmentFile)
+$composeFile = Join-Path $PSScriptRoot '..\compose.yaml'
+$composeFile = [System.IO.Path]::GetFullPath($composeFile)
 
 if (-not (Test-Path $environmentFile)) {
-  throw 'Crie .env.docker a partir de .env.docker.example antes de executar o backup.'
+  throw 'Crie docker\.env a partir de docker\.env.example antes de executar o backup.'
 }
 
 function Invoke-Compose {
   param([string[]]$Arguments)
 
-  & docker compose --env-file $environmentFile @Arguments
+  & docker compose --env-file $environmentFile -f $composeFile @Arguments
   if ($LASTEXITCODE -ne 0) {
     throw "docker compose falhou com código $LASTEXITCODE."
   }
@@ -23,7 +26,7 @@ Push-Location $repositoryRoot
 try {
   $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
   if ([string]::IsNullOrWhiteSpace($OutputPath)) {
-    $backupDirectory = Join-Path $repositoryRoot 'backups'
+    $backupDirectory = Join-Path $repositoryRoot 'docker\backups'
     New-Item -ItemType Directory -Force -Path $backupDirectory | Out-Null
     $OutputPath = Join-Path $backupDirectory "burgerflow-$timestamp.sql"
   } else {

@@ -1,0 +1,7 @@
+**
+!backend/
+!backend/package*.json
+!backend/src/
+!backend/src/**
+!backend/migrations/
+!backend/migrations/**

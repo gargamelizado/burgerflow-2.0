@@ -1,0 +1,10 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/.env
+frontend/.env.*
+!docker/
+!docker/nginx.conf

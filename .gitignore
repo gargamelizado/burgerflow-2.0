@@ -12,6 +12,7 @@ doc/comentario_todo.md
 frontend/doc/comentario_frontend.md
 ESTABILIDADE_SISTEMA.txt
 /doc
+.github/
 node_modules/
-.env.docker
-backups/
+docker/.env
+docker/backups/

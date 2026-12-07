@@ -90,7 +90,7 @@ Na raiz do repositório:
 npm run dev
 ```
 
-Esse comando inicia  o backend e o frontend em conjunto. Por padrão:
+Esse comando inicia o backend e o frontend em conjunto. Por padrão:
 
 - Frontend: <http://localhost:5173>
 - API: <http://localhost:3006>
@@ -113,39 +113,11 @@ Para iniciar o backend fora do modo de desenvolvimento:
 npm start --prefix backend
 ```
 
-## Execução local com Docker
+## Docker
 
-Requer Docker Engine/Desktop com Docker Compose v2:
-
-```powershell
-Copy-Item .env.docker.example .env.docker
-# Edite .env.docker e substitua as senhas e o JWT_SECRET.
-docker compose --env-file .env.docker up --build -d
-```
-
-Abra <http://localhost:8080>. Para acompanhar os serviços:
-
-```powershell
-docker compose --env-file .env.docker logs -f
-```
-
-O MySQL usa um volume persistente. `docker compose down` mantém os dados;
-`docker compose down -v` os apaga. Faça backups regulares:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\backup-database.ps1
-```
-
-Uma restauração substitui tabelas existentes e exige confirmação explícita:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\restore-database.ps1 `
-  -BackupPath .\backups\burgerflow-AAAAMMDD-HHMMSS.sql -ConfirmOverwrite
-```
-
-O Compose é uma base para execução local; antes de expor a aplicação na
-internet, configure segredos fortes, `CORS_ORIGINS` com o domínio real e TLS
-em um proxy reverso.
+Os arquivos de implantação e os procedimentos para subir a aplicação, fazer
+backup e restaurar o banco ficam em [`docker/`](docker/). Consulte
+[docker/README.md](docker/README.md) para instruções.
 
 ## Testes e validações
 
