@@ -1,22 +1,24 @@
 const db = require('../../config/db');
 
-const findManagerByIdentifier = async (identifier) => {
+const executor = (connection) => connection || db;
+
+const findManagerByIdentifier = async (identifier, connection = db) => {
   const normalizedIdentifier = String(identifier || '').trim();
 
-  const [rows] = await db.query(
+  const [rows] = await executor(connection).query(
     `
-    SELECT
-      id,
-      nome,
-      email,
-      senha_hash,
-      nivel_acesso,
-      ativo
-    FROM usuarios
-    WHERE (email = ? OR nome = ?)
-      AND ativo = TRUE
-      AND nivel_acesso IN ('admin', 'gerente')
-    LIMIT 1
+      SELECT
+        id,
+        nome,
+        email,
+        senha_hash,
+        nivel_acesso,
+        ativo
+      FROM usuarios
+      WHERE (email = ? OR nome = ?)
+        AND ativo = TRUE
+        AND nivel_acesso IN ('admin', 'gerente')
+      LIMIT 1
     `,
     [normalizedIdentifier.toLowerCase(), normalizedIdentifier]
   );
@@ -24,20 +26,20 @@ const findManagerByIdentifier = async (identifier) => {
   return rows[0] || null;
 };
 
-const findManagerById = async (id) => {
-  const [rows] = await db.query(
+const findManagerById = async (id, connection = db) => {
+  const [rows] = await executor(connection).query(
     `
-    SELECT
-      id,
-      nome,
-      email,
-      nivel_acesso,
-      ativo
-    FROM usuarios
-    WHERE id = ?
-      AND ativo = TRUE
-      AND nivel_acesso IN ('admin', 'gerente')
-    LIMIT 1
+      SELECT
+        id,
+        nome,
+        email,
+        nivel_acesso,
+        ativo
+      FROM usuarios
+      WHERE id = ?
+        AND ativo = TRUE
+        AND nivel_acesso IN ('admin', 'gerente')
+      LIMIT 1
     `,
     [id]
   );
@@ -49,4 +51,3 @@ module.exports = {
   findManagerByIdentifier,
   findManagerById,
 };
-

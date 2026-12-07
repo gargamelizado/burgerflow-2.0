@@ -36,3 +36,13 @@ The `/api/estoque/movimentar` endpoint accepts inventory changes from any authen
 The application uses `cors()` with default settings, allowing browser requests from any origin.
 
 **Remediation:** Configure an environment-specific allowlist of trusted frontend origins and reject other origins.
+
+## Remediation status
+
+All four findings have been addressed:
+
+1. Product and item-type create, update, and delete routes now require the `admin` or `gerente` role.
+2. Inventory movements now require the `admin`, `gerente`, or `estoquista` role.
+3. CORS allows only origins listed in `CORS_ORIGINS`. The development default is `http://localhost:5173,http://127.0.0.1:5173`; configure the deployed frontend origins explicitly in production. Requests without an `Origin` header remain available for non-browser clients.
+
+The backend tests cover rejected catalog and inventory mutations from a `vendedor` account, and allowed versus rejected CORS origins.

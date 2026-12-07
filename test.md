@@ -1,13 +1,86 @@
 # Testes e status - BurgerFlow 2.0
 
-Atualizado em: 2026-06-03.
+Atualizado em: 2026-10-24.
 
-Este documento registra o estado atual do MVP basico: cardapio, estoque,
-pedidos, caixa, PDV, cozinha, usuarios e menu gerencial.
+Este documento reúne o status atual da validação da Fase 1 e registros
+históricos dos testes funcionais do MVP: cardápio, estoque, pedidos, caixa,
+PDV, cozinha, usuários e menu gerencial. Resultados de rodadas anteriores
+continuam registrados com suas datas e não substituem a validação atual.
 
-## Resultado da rodada de validacao - 2026-06-03
+## Resultado da validação da Fase 1 - 2026-10-24
 
-Status usado abaixo:
+### Validações executadas
+
+- [x] `npm test --prefix backend` — 7 testes passaram, 0 falharam na execução
+  de 2026-10-24.
+- [x] `npm audit --prefix backend` — nenhuma vulnerabilidade conhecida.
+- [x] `npm run lint --prefix frontend` — passou.
+- [x] `npm run build --prefix frontend` — passou.
+- [x] `GET /api/health` — retornou HTTP `200` com
+  `database: connected`; MySQL local estava acessível na porta `3306`.
+- [x] Inicialização do backend e aplicação de migrações pendentes verificadas.
+- [x] Runner de migrações executado duas vezes sem reaplicar migrações já
+  registradas.
+- [x] Banco existente verificado: 12 tabelas InnoDB, 22 chaves estrangeiras,
+  nenhuma referência órfã e `CHECK TABLE` aprovado para todas as tabelas.
+- [x] Frontend responsivo verificado no navegador em 320, 390 e 768 px nas
+  rotas `/dashboard`, `/pedidos`, `/cardapio`, `/estoque`, `/caixa`, `/cozinha`
+  e `/gerencial` (21 combinações), sem overflow horizontal do documento.
+- [x] Navegação inferior móvel e abertura do menu completo verificadas no
+  navegador; tela de login também verificada em viewport de celular.
+
+### Conferência dos documentos 02–04
+
+Os três documentos foram revisados em 2026-10-24 e descrevem o estado da Fase
+1 sem afirmar que todo o backlog de arquitetura foi concluído:
+
+- [02-checklist-melhorias-arquitetura.md](doc/02-checklist-melhorias-arquitetura.md)
+  está atualizado em 2026-10-22 e funciona como checklist do backlog. Os itens
+  marcados permanecem concluídos; os itens desmarcados continuam pendentes.
+- [03-versao-tecnica-riscos-recomendacoes.md](doc/03-versao-tecnica-riscos-recomendacoes.md)
+  está atualizado em 2026-10-22 e distingue correções implementadas de riscos
+  ainda abertos.
+- [04-relatorio-executivo-apresentacao.md](doc/04-relatorio-executivo-apresentacao.md)
+  está atualizado em 2026-10-22 e apresenta o produto como MVP operacional em
+  evolução, incluindo riscos e próximos passos.
+
+Conclusão da conferência: **os documentos 02, 03 e 04 estão preparados e
+coerentes como documentação da fase**, mas isso não significa que todos os
+itens arquiteturais estejam feitos. Permanecem explicitamente pendentes:
+
+| Prioridade indicada no relatório 04 | Situação verificada | Próxima ação |
+|---|---|---|
+| Estabilizar pedidos, caixa e estoque | Parcial: inicialização, banco, migrações e testes básicos passaram; os testes atuais não comprovam rollback entre operações financeiras e estoque. | Criar testes de integração para sucesso, falha intermediária e rollback. |
+| Uniformizar validação e autorização | Parcial: login, senha, caixa, pedidos e autorização gerencial têm validação documentada no relatório técnico; o checklist 02 ainda mantém validação das demais rotas e revisão por perfil pendentes. | Inventariar rotas restantes e cobrir permissões com testes. |
+| Adicionar observabilidade | Pendente: há logs operacionais e monitoramento/reconexão do MySQL, mas não há métricas e alertas externos padronizados. | Definir logs estruturados, métricas operacionais e alertas. |
+| Planejar expansão empresarial | Adiado por decisão: não há requisitos aprovados para multiunidade, refresh JWT, ERP, meios de pagamento ou integrações assíncronas. | Definir requisitos antes de alterar arquitetura ou modelo de dados. |
+
+Esta atualização aplica as recomendações executivas ao status de testes e
+prioridades; não declara como implementadas as ações que os documentos 02–04
+ainda identificam como pendentes.
+
+### Escopo ainda não coberto por testes automatizados
+
+- [ ] Testes de integração ponta a ponta para venda, estoque e caixa na mesma
+  transação.
+- [ ] Validação funcional automatizada de todas as rotas protegidas e perfis.
+- [ ] Fluxo completo de autenticação e operação em navegador nesta rodada.
+- [ ] Testes de implantação em ambiente externo/produção.
+- [ ] Teste dos fluxos autenticados em dispositivos físicos iOS/Android;
+  a validação móvel desta rodada foi feita em navegador/viewport responsivo.
+
+O status atual confirma inicialização, health check, testes de arquitetura,
+dependências, lint e build. Não representa aprovação ponta a ponta de todos os
+fluxos funcionais. O banco e os dados locais foram preservados; o schema
+inicial continua sendo preparado separadamente das migrações incrementais.
+
+## Registro histórico da rodada de validação - 2026-06-03
+
+Os resultados abaixo descrevem a rodada de 2026-06-03 e foram mantidos como
+histórico. O bloqueio de acesso ao MySQL registrado naquela data foi corrigido
+posteriormente; consulte o resultado atual da Fase 1 acima.
+
+Status usado naquela rodada:
 
 - `PASS`: validado por comando nesta rodada.
 - `CODIGO`: existe rota/tela/fluxo no codigo, mas nao foi confirmado em banco
@@ -16,7 +89,7 @@ Status usado abaixo:
 - `FORA DO MVP`: contradiz a regra atual do MVP documentada neste repo.
 - `PENDENTE`: nao encontrado ou nao implementado de forma completa.
 
-Validacoes executadas:
+Validacoes executadas naquela rodada:
 
 - [x] `find backend/src -name '*.js' -exec node --check {} \;` -> PASS.
 - [x] `npm run lint --prefix frontend` -> PASS.
@@ -28,12 +101,22 @@ Validacoes executadas:
   mesmo acesso ao MySQL. Resultado da tentativa: 32 testes, 1 PASS, 31 FAIL;
   o unico PASS foi a validacao de erro JSON.
 
-Observacao importante: o checklist amplo abaixo inclui itens que nao pertencem
-ao MVP atual. Nesta fase, o projeto documenta que estoque negativo e permitido,
-nao ha `estoque_minimo`, nao ha alerta de estoque baixo, nao ha custo/lucro real
-e ingrediente e o unico item que controla estoque.
+Observacao daquela rodada: o checklist amplo abaixo inclui itens que nao
+pertencem ao MVP atual. A regra documentada do MVP permite estoque negativo,
+nao inclui `estoque_minimo`, alerta de estoque baixo nem custo/lucro real; o
+ingrediente e o unico item que controla estoque. Essas regras precisam de
+decisao de produto antes de qualquer mudanca de comportamento.
 
 ## Checklist funcional amplo - recebido em 2026-06-03
+
+Este checklist é um inventário funcional histórico. As marcações `CODIGO`,
+`BLOQUEADO` e `PENDENTE` abaixo refletem o levantamento de 2026-06-03; não são
+uma revalidação de cada funcionalidade na Fase 1.
+
+Em particular, os itens marcados como bloqueados por acesso ao MySQL e o
+resultado de aprovação do sistema abaixo descrevem somente a tentativa de
+2026-06-03. Não representam o estado atual do banco, que foi conectado e
+verificado na validação de 2026-10-24.
 
 ### Cardapio
 
@@ -291,9 +374,14 @@ Depois da venda: -100 gr
 - [x] `frontend/src` ficou sem uso ativo de `alert`, `confirm`, `prompt` ou
   `window.*`.
 
-## Checklist funcional para testar manualmente no navegador
+## Registro histórico de validação manual no navegador
 
-- [x] Login com `admin@estoque.com` / `admin123`.
+Os itens marcados abaixo foram registrados em rodadas anteriores, não foram
+reexecutados na validação de 2026-10-24 e não devem ser interpretados como
+resultado atual. Credenciais de teste foram removidas deste documento; use
+usuários e senhas configurados localmente.
+
+- [x] Login de teste executado na rodada histórica (credenciais omitidas).
 - [x] Dashboard abre apos login.
 - [x] Menu mostra Cardapio.
 - [x] Menu mostra Estoque.
@@ -371,7 +459,7 @@ Depois da venda: -100 gr
 - [x] Gerente nao cadastra usuario (bloqueado).
 - [x] Card `Alterar senha` altera senha propria.
 
-## Teste minimo de estoque negativo
+## Registro histórico: teste mínimo de estoque negativo
 
 1. Criar ingrediente Batata com `quantidade_total_base = 200` e
    `unidade_base = gr`.
@@ -401,7 +489,7 @@ Evidencia executada em 2026-05-19:
 - Pedido foi alterado para `cancelado` na tela Pedidos.
 - Caixa foi fechado pela tela com sucesso.
 
-## Testes automatizados — Funcao Gerencial (2026-05-23)
+## Registro histórico: testes automatizados — Função Gerencial (2026-05-23)
 
 Script criado:
 
@@ -471,11 +559,13 @@ npm run build
 Banco:
 
 ```bash
-mysql -uroot -p123456789 < databases/schema.sql
-mysql -uroot -p123456789 < databases/seed.sql
-mysql -uroot -p123456789 < databases/migration_cardapio_estoque_basico.sql
-mysql -uroot -p123456789 < databases/migration_funcao_gerencial_caixa.sql
+mysql -u root -p < databases/schema.sql
 ```
+
+O comando solicitará a senha sem incluí-la no histórico do terminal. As
+migrações incrementais em `backend/migrations` são aplicadas pelo backend na
+inicialização; não execute scripts antigos de migração manualmente sem
+confirmar que ainda pertencem à versão do schema em uso.
 
 Checar mensagens nativas no frontend:
 
@@ -485,45 +575,46 @@ rg -n "\b(alert|confirm|prompt)\s*\(|window\." frontend/src
 
 ## Checklist de Estabilidade do Sistema
 
-- Banco de Dados
-  - Garantir inicialização consistente do MySQL antes do backend.
-  - Verificar usuário e permissões no banco antes de iniciar a API.
-  - Usar fallback de conexão socket/host para suportar diferentes ambientes.
-  - Rodar migrations/schema/seed automaticamente em ambientes novos.
-  - Monitorar erros de conexão e retornar mensagens claras.
+Status baseado na implementação e nas verificações descritas nesta página:
 
-- Backend
-  - Verificar conexão com o banco na inicialização e evitar falhas silenciosas.
-  - Implementar tratamento de exceções em todas as rotas críticas.
-  - Usar pool de conexões com limites apropriados.
-  - Desacoplar lógicas de negócios e acesso a dados em serviços/repositórios.
-  - Manter logs de erro e startup para debug rápido.
+### Banco de dados
 
-- Autenticação
-  - Validar token JWT em todas as rotas protegidas.
-  - Garantir que login/alterar senha retornem erros claros.
-  - Tratar usuários inativos corretamente.
-  - Evitar uso de senhas fracas em ambiente de produção.
+- [x] Backend aguarda conexão MySQL antes de abrir a porta da API.
+- [x] No Windows, tenta iniciar MySQL portátil local quando configurado.
+- [x] Configuração aceita host/porta ou socket via variáveis de ambiente.
+- [x] Migrações incrementais versionadas são registradas e aplicadas uma vez.
+- [ ] Criação automática do schema inicial e seed em ambiente novo.
+- [x] Health check consulta o MySQL e informa indisponibilidade com `503`.
+- [x] Monitoramento periódico tenta recuperar a conexão com o banco.
 
-- Frontend
-  - Validar respostas da API antes de renderizar dados.
-  - Mostrar mensagem amigável quando a API não estiver disponível.
-  - Implementar fallback para conexões lentas ou falhas temporárias.
-  - Evitar estados inconsistentes ao atualizar listas ou formulários.
+### Backend e segurança
 
-- Operação
-  - Documentar comandos de start/stop e pré-requisitos do ambiente.
-  - Ter um script de verificação de dependências (MySQL, porta backend, frontend).
-  - Reduzir dependências de ambiente específico (snap/mysql-strict).
-  - Usar variáveis de ambiente para configurar host, porta e conexão do banco.
+- [x] Pool de conexões MySQL configurado.
+- [x] Middleware global padroniza as respostas de erro.
+- [x] Schemas Zod e rate limiting aplicados aos fluxos de autenticação e
+  autorização gerencial cobertos pelos testes.
+- [x] JWT exige segredo configurado e rejeita o segredo padrão conhecido.
+- [x] RBAC implementado e testado para os perfis cobertos.
+- [x] Auditoria transacional implementada para troca de senha e ações
+  administrativas/caixa cobertas no código.
+- [ ] Cobertura automatizada de validação, RBAC e auditoria para todas as rotas
+  sensíveis.
 
-- Testes e validação
-  - Executar smoke test após iniciar o backend.
-  - Validar `GET /api/health` e rota de login regularmente.
-  - Garantir que as tabelas essenciais (`usuarios`, `itens`, `pedidos`) existam.
-  - Revalidar o fluxo de abertura de caixa e pedido básico após a implantação.
+### Frontend e operação
 
-- Documentação
-  - Atualizar README com instruções de instalação e execução.
-  - Documentar a configuração local do MySQL e os valores do `.env`.
-  - Manter um checklist de estabilidade visível no repositório.
+- [x] Comandos de instalação, configuração e execução documentados no
+  [README.md](README.md).
+- [x] Lint e build de produção do frontend passaram na validação da Fase 1.
+- [ ] Testes automatizados de fluxos completos no navegador.
+- [ ] Script único de diagnóstico de dependências e portas.
+- [ ] Estratégia de recuperação e feedback do frontend validada para todas as
+  falhas temporárias de API.
+
+### Testes e implantação
+
+- [x] Testes automatizados de backend: 7 passaram na validação da Fase 1.
+- [x] Health check de API com banco conectado validado.
+- [x] Integridade estrutural do banco local verificada.
+- [ ] Testes de integração ACID para pedido, estoque e caixa.
+- [ ] Smoke test completo de abertura de caixa, venda e fechamento após
+  implantação em cada ambiente.

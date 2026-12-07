@@ -53,7 +53,11 @@ MySQL, se ela estiver configurada conforme descrito em
    DB_NAME=burger_flow_2_0
    JWT_SECRET=seu_segredo_aleatorio_forte
    JWT_EXPIRES_IN=1d
+   CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
    ```
+
+   `CORS_ORIGINS` aceita uma lista de origens separadas por vírgula. Em
+   produção, substitua os endereços locais pelas origens HTTPS do frontend.
 
    Gere um segredo aleatório para `JWT_SECRET`, por exemplo:
 
@@ -142,6 +146,13 @@ frontend/    Interface React/Vite
 
 O backend segue principalmente o fluxo
 `Route -> Controller -> Service -> Repository -> MySQL`.
+
+## Protótipo de interface móvel
+
+Um protótipo visual independente e responsivo está disponível em
+[`prototipo da interface/`](prototipo%20da%20interface/README.md). Abra o
+`index.html` dessa pasta no navegador para visualizar a proposta; os dados são
+demonstrativos e o protótipo não se conecta à API.
 
 ## Inicialização do MySQL no Windows
 

@@ -70,6 +70,11 @@ Cozinha
 - GET /api/cozinha/pedidos
 - PATCH /api/cozinha/pedidos/:id/status
 
+Integracao de entregas
+- GET /api/integracoes/entregas/status
+- POST /api/integracoes/entregas/pedidos
+- POST /api/integracoes/entregas/pedidos/:id/status
+
 Usuarios
 - GET /api/usuarios
 - POST /api/usuarios
@@ -91,4 +96,6 @@ Observacoes
   (`valor_inicial + vendas_dinheiro + suprimentos - sangrias - despesas`).
 - Acoes sensiveis de caixa aceitam override temporario por `x-gerencial-token`.
 - Cozinha lista pedidos ativos com itens e suporta fluxo de status ate entregue.
+- Rotas de integracao de entregas exigem JWT; os fluxos retornam 503 ate que
+  provedor, autenticacao externa e mapeamento de pedidos sejam configurados.
 - Rotas de usuarios e relatorios gerenciais exigem permissao por nivel de acesso.

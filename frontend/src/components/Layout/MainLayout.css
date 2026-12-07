@@ -20,6 +20,10 @@
   display: none;
 }
 
+.mobileBottomNav {
+  display: none;
+}
+
 .sidebar {
   position: sticky;
   top: 0;
@@ -265,9 +269,34 @@
   .sidebar {
     position: fixed;
     left: 0;
-    width: 284px;
+    width: min(320px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+    scrollbar-width: thin;
     transform: translateX(0);
     transition: transform 0.22s ease;
+    z-index: 30;
+  }
+
+  .sidebarNav {
+    flex: 0 0 auto;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
   }
 
   .mainLayout.sidebarCollapsed .sidebar {
@@ -284,7 +313,11 @@
   }
 
   .mainContent {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
     padding: 16px;
+    padding-bottom: calc(94px + env(safe-area-inset-bottom));
   }
 
   .mobileTopbar {
@@ -314,5 +347,76 @@
 
   .mobileMenuButton img {
     filter: none;
+  }
+
+  .mobileBottomNav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -10px 28px rgba(30, 41, 59, 0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobileBottomLink {
+    min-width: 0;
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    text-decoration: none;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobileBottomLink.active {
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+  }
+
+  .mobileBottomIcon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+  }
+
+  .mobileBottomIcon img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .mobileMoreIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .mobileMoreIcon span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .mainLayout:not(.sidebarCollapsed) .mobileBottomNav {
+    z-index: 10;
   }
 }

@@ -1,13 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
-
 :root {
   --app-bg: #f6f7fb;
   --surface: #ffffff;
   --surface-soft: #f9fafc;
   --surface-strong: #fff4f2;
-  --text-main: #211f1f;
-  --text-muted: #6f747d;
-  --border: #e4e8ef;
+  --text-main: #1d2633;
+  --text-muted: #586473;
+  --border: #dce2ea;
   --brand: #d62828;
   --brand-dark: #ad1f1f;
   --brand-soft: #fff0ee;
@@ -17,10 +15,17 @@
   --info: #2364aa;
   --radius: 14px;
   --shadow-soft: 0 14px 34px rgba(31, 31, 31, 0.08);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
-  font-family: 'Roboto', sans-serif;
+  font-family: inherit;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -31,6 +36,8 @@ body {
   min-height: 100vh;
   background: var(--app-bg);
   color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 button,
@@ -42,9 +49,18 @@ select {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid rgba(214, 40, 40, 0.24);
   outline-offset: 2px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .appPopupOverlay {
@@ -130,4 +146,26 @@ select:focus-visible {
 .appPopup-confirmacao .appPopupConfirm {
   background: var(--warning);
   color: var(--text-main);
+}
+
+@media (max-width: 600px) {
+  .appPopupOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .appPopup {
+    width: 100%;
+    max-height: min(88vh, 760px);
+    border-radius: 18px 18px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .appPopupActions {
+    flex-wrap: wrap;
+  }
+
+  .appPopupActions button {
+    min-height: 44px;
+  }
 }

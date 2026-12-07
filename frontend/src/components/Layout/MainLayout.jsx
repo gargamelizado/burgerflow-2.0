@@ -37,6 +37,9 @@ const MainLayout = ({ children, onLogout }) => {
       ? [{ to: '/gerencial', label: 'Gerencial', icon: gerencialIcon }]
       : []),
   ];
+  const mobileNavItems = menuItems.filter((item) =>
+    ['/dashboard', '/pedidos', '/caixa', '/estoque'].includes(item.to)
+  );
 
   const toggleSidebar = () => {
     setIsCollapsed((current) => !current);
@@ -55,7 +58,7 @@ const MainLayout = ({ children, onLogout }) => {
         onClick={closeSidebar}
       />
 
-      <aside className="sidebar">
+      <aside className="sidebar" id="primary-navigation">
         <div className="sidebarTop">
           <div className="brandBlock">
             <img src={Logo} alt="Burger Flow" className="brandLogo" />
@@ -112,7 +115,9 @@ const MainLayout = ({ children, onLogout }) => {
           <button
             type="button"
             className="mobileMenuButton"
-            aria-label="Abrir menu"
+            aria-label={isCollapsed ? 'Abrir menu completo' : 'Fechar menu completo'}
+            aria-expanded={!isCollapsed}
+            aria-controls="primary-navigation"
             onClick={toggleSidebar}
           >
             <img src={menu} alt="" aria-hidden="true" />
@@ -122,6 +127,39 @@ const MainLayout = ({ children, onLogout }) => {
 
         <div className="contentShell">{children}</div>
       </main>
+
+      <nav className="mobileBottomNav" aria-label="Navegação rápida">
+        {mobileNavItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            aria-label={item.label}
+            className={({ isActive }) =>
+              `mobileBottomLink ${isActive ? 'active' : ''}`
+            }
+          >
+            <span className="mobileBottomIcon" aria-hidden="true">
+              <img src={item.icon} alt="" />
+            </span>
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+        <button
+          type="button"
+          className="mobileBottomLink"
+          aria-label="Abrir todas as telas"
+          aria-expanded={!isCollapsed}
+          aria-controls="primary-navigation"
+          onClick={() => setIsCollapsed(false)}
+        >
+          <span className="mobileBottomIcon mobileMoreIcon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span>Mais</span>
+        </button>
+      </nav>
     </div>
   );
 };

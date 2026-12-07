@@ -1,8 +1,11 @@
 const assert = require('node:assert/strict');
 const { after, before, test } = require('node:test');
+const jwt = require('jsonwebtoken');
 const app = require('../src/app');
 const db = require('../src/config/db');
+const env = require('../src/config/env');
 const authService = require('../src/modules/auth/auth.service');
+const inventoryService = require('../src/modules/inventory/inventory.service');
 const runMigrations = require('../src/database/migrate');
 const { authorizeRoles } = require('../src/middlewares/rbac.middleware');
 const managementSchemas = require('../src/modules/management/management.schemas');
@@ -105,6 +108,96 @@ test('role authorization rejects a user outside the permitted roles', () => {
 
   assert.equal(receivedError.statusCode, 403);
   assert.equal(receivedError.code, 'FORBIDDEN');
+});
+
+test('CORS allows configured frontend origins and rejects unknown origins', async () => {
+  const allowedOrigin = 'http://localhost:5173';
+  const preflight = await fetch(`${baseUrl}/api/health`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: allowedOrigin,
+      'Access-Control-Request-Method': 'POST',
+    },
+  });
+
+  assert.equal(preflight.status, 204);
+  assert.equal(
+    preflight.headers.get('access-control-allow-origin'),
+    allowedOrigin
+  );
+
+  const rejected = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'https://untrusted.example' },
+  });
+  const body = await rejected.json();
+
+  assert.equal(rejected.status, 403);
+  assert.equal(body.error.code, 'FORBIDDEN');
+  assert.equal(rejected.headers.get('access-control-allow-origin'), null);
+});
+
+test('non-manager roles cannot mutate catalog or inventory', async () => {
+  const token = jwt.sign(
+    { id: 2, nivel_acesso: 'vendedor' },
+    env.jwt.secret,
+    { expiresIn: '1m' }
+  );
+  const requests = [
+    { method: 'POST', path: '/api/itens' },
+    { method: 'PUT', path: '/api/itens/1' },
+    { method: 'DELETE', path: '/api/itens/1' },
+    { method: 'POST', path: '/api/produtos' },
+    { method: 'PUT', path: '/api/ingredientes/1' },
+    { method: 'DELETE', path: '/api/combos/1' },
+    { method: 'POST', path: '/api/promocoes' },
+    { method: 'POST', path: '/api/estoque/movimentar' },
+  ];
+
+  for (const request of requests) {
+    const response = await fetch(`${baseUrl}${request.path}`, {
+      method: request.method,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: ['POST', 'PUT', 'PATCH'].includes(request.method)
+        ? JSON.stringify({})
+        : undefined,
+    });
+
+    assert.equal(
+      response.status,
+      403,
+      `${request.method} ${request.path} should be forbidden`
+    );
+  }
+});
+
+test('estoquista can record an inventory movement', async () => {
+  const originalMovement = inventoryService.movimentar;
+  const token = jwt.sign(
+    { id: 3, nivel_acesso: 'estoquista' },
+    env.jwt.secret,
+    { expiresIn: '1m' }
+  );
+  inventoryService.movimentar = async () => ({
+    message: 'Movimento registrado.',
+  });
+
+  try {
+    const response = await fetch(`${baseUrl}/api/estoque/movimentar`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({}),
+    });
+
+    assert.equal(response.status, 200);
+  } finally {
+    inventoryService.movimentar = originalMovement;
+  }
 });
 
 test('management authorization schema rejects unsupported actions', () => {

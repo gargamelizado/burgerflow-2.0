@@ -3,6 +3,7 @@ const cors = require('cors');
 const errorMiddleware = require('./middlewares/error.middleware');
 const { AppError } = errorMiddleware;
 const db = require('./config/db');
+const env = require('./config/env');
 const asyncHandler = require('./utils/asyncHandler');
 const authRoutes = require('./modules/auth/auth.routes');
 const productRoutes = require('./modules/products/product.routes');
@@ -16,7 +17,20 @@ const managementRoutes = require('./modules/management/management.routes');
 const app = express();
 const orderRoutes = require('./modules/orders/order.routes');
 const kitchenRoutes = require('./modules/kitchen/kitchen.routes');
-app.use(cors());
+const deliveryIntegrationRoutes = require('./modules/integrations/delivery.routes');
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || env.cors.allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(
+        new AppError('Origem não autorizada pelo CORS.', 403, 'FORBIDDEN')
+      );
+    },
+  })
+);
 app.use(express.json());
 
 app.get(
@@ -60,6 +74,7 @@ app.use('/api/gerencial', managementRoutes);
 app.use('/api/gerencial/relatorios', reportRoutes);
 app.use('/api/pedidos', orderRoutes);
 app.use('/api/cozinha', kitchenRoutes);
+app.use('/api/integracoes/entregas', deliveryIntegrationRoutes);
 
 app.use((req, res, next) => {
   next(

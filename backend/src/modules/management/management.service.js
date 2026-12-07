@@ -130,14 +130,15 @@ const authorize = async ({
   };
 };
 
-const validateAuthorizationToken = async ({
-  token,
-  requesterUserId,
-  action,
-}) => {
+const validateAuthorizationToken = async (
+  { token, requesterUserId, action },
+  connection
+) => {
   const rawToken = String(token || '').trim();
   if (!rawToken) {
-    const error = new Error('Autorização gerencial é obrigatória para esta ação.');
+    const error = new Error(
+      'Autorização gerencial é obrigatória para esta ação.'
+    );
     error.statusCode = 403;
     throw error;
   }
@@ -174,7 +175,8 @@ const validateAuthorizationToken = async ({
   }
 
   const manager = await managementRepository.findManagerById(
-    payload.manager_user_id
+    payload.manager_user_id,
+    connection
   );
 
   if (!manager) {

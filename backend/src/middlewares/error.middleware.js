@@ -8,13 +8,17 @@ class AppError extends Error {
   }
 
   get code() {
-    return this.errorCode || {
-      400: 'BAD_REQUEST',
-      401: 'UNAUTHORIZED',
-      403: 'FORBIDDEN',
-      404: 'NOT_FOUND',
-      409: 'CONFLICT',
-    }[this.statusCode] || 'INTERNAL_SERVER_ERROR';
+    return (
+      this.errorCode ||
+      {
+        400: 'BAD_REQUEST',
+        401: 'UNAUTHORIZED',
+        403: 'FORBIDDEN',
+        404: 'NOT_FOUND',
+        409: 'CONFLICT',
+      }[this.statusCode] ||
+      'INTERNAL_SERVER_ERROR'
+    );
   }
 }
 
@@ -27,11 +31,16 @@ const errorMiddleware = (err, req, res, next) => {
     404: 'NOT_FOUND',
     409: 'CONFLICT',
   };
-  const code = err.code || statusCodes[statusCode] || 'INTERNAL_SERVER_ERROR';
-  const message = err.message || 'Erro interno no servidor.';
-  const details = err.details || [];
+  const isServerError = statusCode === 500;
+  const code = isServerError
+    ? 'INTERNAL_SERVER_ERROR'
+    : err.code || statusCodes[statusCode] || 'BAD_REQUEST';
+  const message = isServerError
+    ? 'Erro interno no servidor.'
+    : err.message || 'Erro interno no servidor.';
+  const details = isServerError ? [] : err.details || [];
 
-  if (statusCode === 500) {
+  if (isServerError) {
     console.error('[CRITICAL_ERROR]', err);
   }
 

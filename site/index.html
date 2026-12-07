@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conheça o BurgerFlow: sistema para organizar estoque, cardápio, vendas, pedidos e caixa em operações de alimentação."
+    />
+    <meta name="theme-color" content="#17212f" />
+    <link rel="icon" type="image/png" href="burgerflow-logo.png" />
+    <title>BurgerFlow | Sua operação, no fluxo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="siteHeader">
+      <nav class="container navBar" aria-label="Navegação principal">
+        <a class="brand" href="#inicio" aria-label="BurgerFlow, início">
+          <img class="brandLogo" src="burgerflow-logo.png" alt="" />
+          BurgerFlow
+        </a>
+        <div class="navLinks">
+          <a href="#recursos">Recursos</a>
+          <a href="#estoque">Estoque</a>
+          <a href="#como-funciona">Como funciona</a>
+        </div>
+        <a class="button" href="#contato">Conheça o sistema</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container heroGrid">
+          <div>
+            <p class="eyebrow">Gestão para operações de alimentação</p>
+            <h1>Seu negócio no ritmo. <span>Seu estoque no controle.</span></h1>
+            <p class="heroCopy">
+              Cardápio, vendas, pedidos, cozinha e caixa conectados em um só
+              sistema. Mais clareza para cuidar da operação e do que acontece
+              todos os dias.
+            </p>
+            <div class="heroActions">
+              <a class="button" href="#contato">
+                Quero conhecer
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="button secondary" href="#recursos">Ver recursos</a>
+            </div>
+            <p class="heroNote">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="m5 12 4 4L19 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Conheça os recursos e converse sobre uma licença para sua operação.
+            </p>
+          </div>
+
+          <div class="appPreview" aria-label="Prévia ilustrativa do painel BurgerFlow">
+            <div class="previewTop">
+              <div class="previewBrand">
+                <span class="brandMark" aria-hidden="true">B</span>
+                BurgerFlow
+              </div>
+              <span class="previewUser">Painel de operação</span>
+            </div>
+            <div class="previewBody">
+              <div class="previewSide" aria-hidden="true">
+                <span class="selected">Visão geral</span>
+                <span>Pedidos</span>
+                <span>Cardápio</span>
+                <span>Estoque</span>
+                <span>Caixa</span>
+                <span>Cozinha</span>
+              </div>
+              <div class="previewMain">
+                <div class="previewHeading">
+                  <div>
+                    <strong>Resumo operacional</strong>
+                    <span>Uma visão da rotina do negócio</span>
+                  </div>
+                  <span class="demoBadge">EXEMPLO</span>
+                </div>
+                <div class="previewMetrics">
+                  <div class="previewMetric">
+                    <span>Pedidos hoje</span>
+                    <strong>18</strong>
+                  </div>
+                  <div class="previewMetric">
+                    <span>Itens no cardápio</span>
+                    <strong>24</strong>
+                  </div>
+                  <div class="previewMetric">
+                    <span>Estoque negativo</span>
+                    <strong>02</strong>
+                  </div>
+                </div>
+                <div class="previewPanels">
+                  <div class="previewPanel">
+                    <h3>Ingredientes</h3>
+                    <div class="stockRow">
+                      <span>Carne bovina</span>
+                      <strong>8,5 kg</strong>
+                    </div>
+                    <div class="stockRow">
+                      <span>Queijo</span>
+                      <strong class="stockState">Negativo</strong>
+                    </div>
+                    <div class="stockRow">
+                      <span>Pão brioche</span>
+                      <strong>32 un.</strong>
+                    </div>
+                  </div>
+                  <div class="previewPanel">
+                    <h3>Pedidos recentes</h3>
+                    <div class="orderRow">
+                      <span>Pedido #1048</span>
+                      <span class="orderState">Preparo</span>
+                    </div>
+                    <div class="orderRow">
+                      <span>Pedido #1047</span>
+                      <span class="orderState">Pronto</span>
+                    </div>
+                    <div class="orderRow">
+                      <span>Pedido #1046</span>
+                      <span class="orderState">Novo</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="previewFoot">Dados ilustrativos · visualização demonstrativa</p>
+              </div>
+            </div>
+            <div class="floatTag">
+              <span aria-hidden="true">✓</span>
+              Estoque e pedidos em um só lugar
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="recursos">
+        <div class="container">
+          <div class="sectionHead">
+            <p class="eyebrow">Tudo conversa</p>
+            <h2>As partes da operação, trabalhando juntas.</h2>
+            <p>
+              Menos troca de telas e informações espalhadas. Acompanhe as
+              principais rotinas da sua loja em uma experiência integrada.
+            </p>
+          </div>
+          <div class="featureGrid">
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="m8 15 2 2 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Estoque de ingredientes</h3>
+              <p>Registre entradas, saídas e ajustes. Consulte quantidades e histórico de movimentações.</p>
+            </article>
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8m-8 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Cardápio organizado</h3>
+              <p>Cadastre ingredientes, produtos, combos e promoções para organizar o que sua equipe oferece.</p>
+            </article>
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Vendas no PDV</h3>
+              <p>Registre pedidos e acompanhe as vendas ligadas ao caixa durante a operação.</p>
+            </article>
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5h16v14H4zM8 9h8m-8 4h5m5 0 2 2 3-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Pedidos em andamento</h3>
+              <p>Acompanhe cada pedido por status: novo, em preparo, pronto e entregue.</p>
+            </article>
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 20h16M6 17V9m4 8V5m4 12v-6m4 6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Painel de operação</h3>
+              <p>Tenha uma visão rápida de pedidos, itens do cardápio, caixa e ingredientes com saldo negativo.</p>
+            </article>
+            <article class="featureCard">
+              <div class="featureIcon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8h16v12H4zM7 8V5h10v3m-9 5h8m-8 3h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 3h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Caixa por turno</h3>
+              <p>Controle abertura e fechamento, vendas, suprimentos, sangrias e saldo esperado.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow" id="como-funciona">
+        <div class="container">
+          <div class="sectionHead">
+            <p class="eyebrow">Rotina conectada</p>
+            <h2>Do ingrediente ao pedido entregue.</h2>
+            <p>
+              O fluxo do sistema acompanha o dia a dia da equipe, do cadastro
+              dos itens ao acompanhamento dos pedidos.
+            </p>
+          </div>
+          <div class="workflowGrid">
+            <article class="workflowStep">
+              <div class="stepNumber">01</div>
+              <h3>Organize o cardápio</h3>
+              <p>Cadastre ingredientes e monte produtos, combos e promoções.</p>
+            </article>
+            <article class="workflowStep">
+              <div class="stepNumber">02</div>
+              <h3>Registre a venda</h3>
+              <p>Use o PDV para criar pedidos e registrar a operação do caixa.</p>
+            </article>
+            <article class="workflowStep">
+              <div class="stepNumber">03</div>
+              <h3>Acompanhe o preparo</h3>
+              <p>Atualize o andamento do pedido entre recebimento, preparo e entrega.</p>
+            </article>
+            <article class="workflowStep">
+              <div class="stepNumber">04</div>
+              <h3>Cuide do estoque</h3>
+              <p>Consulte quantidades e registre movimentações dos ingredientes.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="estoque">
+        <div class="container splitSection">
+          <div class="splitCopy">
+            <p class="eyebrow">Estoque sem mistério</p>
+            <h2>Saiba o que entrou, o que saiu e o que precisa de atenção.</h2>
+            <p>
+              Mantenha os ingredientes organizados com quantidades e unidades
+              de medida. Cada movimentação pode ser consultada no histórico para
+              dar mais visibilidade à rotina.
+            </p>
+            <ul class="checkList">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Registro de entrada, saída e ajuste de ingredientes.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Consulta de quantidade disponível e unidade base.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Histórico com tipo, quantidade e data da movimentação.
+              </li>
+            </ul>
+          </div>
+
+          <div class="stockCard" aria-label="Exemplo ilustrativo de controle de estoque">
+            <div class="stockCardHead">
+              <div>
+                <strong>Ingredientes em estoque</strong>
+                <span>Visão demonstrativa do controle</span>
+              </div>
+              <span class="stockCount">3 ingredientes</span>
+            </div>
+            <table class="inventoryTable">
+              <thead>
+                <tr>
+                  <th>Ingrediente</th>
+                  <th>Quantidade</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Carne bovina</td>
+                  <td class="quantity">8,5 kg</td>
+                  <td class="normal">Em estoque</td>
+                </tr>
+                <tr>
+                  <td>Queijo cheddar</td>
+                  <td class="quantity">-0,4 kg</td>
+                  <td class="attention">Saldo negativo</td>
+                </tr>
+                <tr>
+                  <td>Pão brioche</td>
+                  <td class="quantity">32 un.</td>
+                  <td class="normal">Em estoque</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="stockHistory">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5m3.5-1v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Movimentações organizadas no <strong>histórico de estoque</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="licenseSection" id="contato">
+        <div class="container">
+          <div class="licensePanel">
+            <div class="licenseCopy">
+              <p class="eyebrow">BurgerFlow para sua operação</p>
+              <h2>Pronto para conhecer um jeito mais organizado de trabalhar?</h2>
+              <p>
+                Veja os recursos do sistema e converse com a equipe responsável
+                para entender as opções de licença para o seu negócio.
+              </p>
+            </div>
+            <div class="licenseAction">
+              <a class="button" href="#recursos">
+                Explorar funcionalidades
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <small>Licença e condições comerciais sob consulta.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="siteFooter">
+      <div class="container footerInner">
+        <a class="brand" href="#inicio">
+          <img class="brandLogo" src="burgerflow-logo.png" alt="" />
+          BurgerFlow
+        </a>
+        <p>Gestão simples para uma operação que não para.</p>
+        <p>© <span id="ano">2026</span> BurgerFlow</p>
+      </div>
+    </footer>
+  </body>
+</html>

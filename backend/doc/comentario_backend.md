@@ -226,6 +226,17 @@ Regras atuais:
 - retorno inclui `tempo_minutos`
 - retorno inclui itens do pedido (`pedido_itens`) para renderizacao da KDS
 
+### Integracao de entregas
+
+- `GET /api/integracoes/entregas/status`
+- `POST /api/integracoes/entregas/pedidos` (recebimento de pedidos)
+- `POST /api/integracoes/entregas/pedidos/:id/status` (publicacao de status)
+
+As rotas exigem JWT do BurgerFlow. Enquanto um provedor nao for configurado,
+os fluxos de pedidos retornam `503 DELIVERY_INTEGRATION_NOT_CONFIGURED`.
+Autenticacao externa, assinatura de webhooks e mapeamento dos dados devem ser
+definidos ao escolher o provedor; nao ha trafego de pedidos ativo ainda.
+
 ### Usuarios
 
 - `GET /api/usuarios` (`admin`, `gerente`)

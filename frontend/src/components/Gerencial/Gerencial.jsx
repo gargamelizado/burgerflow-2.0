@@ -10,6 +10,7 @@ import {
   corrigirStatusPedidoGerencial,
 } from '../../services/orderService';
 import { buscarRelatorioProdutosVendidos } from '../../services/reportService';
+import { buscarStatusIntegracaoEntregas } from '../../services/deliveryIntegrationService';
 import {
   listarUsuarios,
   criarUsuario,
@@ -36,6 +37,12 @@ const secoes = [
     titulo: 'Pedidos',
     descricao: 'Acompanhar e corrigir pedidos.',
     acao: 'Ver pedidos',
+  },
+  {
+    id: 'integracao-entregas',
+    titulo: 'Integração de entregas',
+    descricao: 'Acompanhar a conexão e o fluxo de pedidos de entrega.',
+    acao: 'Acompanhar integração',
   },
   {
     id: 'reimpressao',
@@ -103,6 +110,12 @@ const Gerencial = () => {
   const [secaoAtiva, setSecaoAtiva] = useState('caixa');
   const [erroGeral, setErroGeral] = useState('');
   const [popup, setPopup] = useState(null);
+  const [statusIntegracaoEntregas, setStatusIntegracaoEntregas] = useState(null);
+  const [carregandoIntegracaoEntregas, setCarregandoIntegracaoEntregas] =
+    useState(false);
+  const [erroIntegracaoEntregas, setErroIntegracaoEntregas] = useState('');
+  const [atualizacaoIntegracaoEntregas, setAtualizacaoIntegracaoEntregas] =
+    useState(0);
 
   const [dadosCaixa, setDadosCaixa] = useState({
     aberto: false,
@@ -236,6 +249,20 @@ const Gerencial = () => {
     }
   };
 
+  const recarregarIntegracaoEntregas = () => {
+    setCarregandoIntegracaoEntregas(true);
+    setErroIntegracaoEntregas('');
+    setAtualizacaoIntegracaoEntregas((atualizacao) => atualizacao + 1);
+  };
+
+  const abrirSecaoGerencial = (secaoId) => {
+    if (secaoId === 'integracao-entregas') {
+      recarregarIntegracaoEntregas();
+    }
+
+    setSecaoAtiva(secaoId);
+  };
+
   useEffect(() => {
     if (!podeAcessar) {
       return;
@@ -296,6 +323,35 @@ const Gerencial = () => {
       ignorarResposta = true;
     };
   }, [podeAcessar, dataInicioPadrao, dataFimPadrao]);
+
+  useEffect(() => {
+    if (!podeAcessar || secaoAtiva !== 'integracao-entregas') {
+      return;
+    }
+
+    let ignorarResposta = false;
+
+    buscarStatusIntegracaoEntregas()
+      .then((data) => {
+        if (!ignorarResposta) {
+          setStatusIntegracaoEntregas(data?.integration || null);
+        }
+      })
+      .catch((error) => {
+        if (!ignorarResposta) {
+          setErroIntegracaoEntregas(error.message);
+        }
+      })
+      .finally(() => {
+        if (!ignorarResposta) {
+          setCarregandoIntegracaoEntregas(false);
+        }
+      });
+
+    return () => {
+      ignorarResposta = true;
+    };
+  }, [podeAcessar, secaoAtiva, atualizacaoIntegracaoEntregas]);
 
   const handleAbrirCaixa = async (event) => {
     event.preventDefault();
@@ -609,7 +665,7 @@ const Gerencial = () => {
             <button
               type="button"
               className="btnAbrirSecao"
-              onClick={() => setSecaoAtiva(secao.id)}
+              onClick={() => abrirSecaoGerencial(secao.id)}
             >
               {secao.acao}
             </button>
@@ -813,6 +869,79 @@ const Gerencial = () => {
                   </tbody>
                 </table>
               </div>
+            )}
+          </>
+        )}
+
+        {secaoAtiva === 'integracao-entregas' && (
+          <>
+            <div className="gerencialSectionHeader">
+              <h2>Integração de entregas</h2>
+              <button
+                type="button"
+                className="btnSecundario"
+                onClick={recarregarIntegracaoEntregas}
+                disabled={carregandoIntegracaoEntregas}
+              >
+                {carregandoIntegracaoEntregas ? 'Atualizando...' : 'Atualizar'}
+              </button>
+            </div>
+
+            {erroIntegracaoEntregas ? (
+              <p className="gerencialError">{erroIntegracaoEntregas}</p>
+            ) : carregandoIntegracaoEntregas ? (
+              <p>Consultando o status da integração...</p>
+            ) : statusIntegracaoEntregas ? (
+              <>
+                <div className="deliveryIntegrationSummary">
+                  <div>
+                    <span>Status da integração</span>
+                    <strong>
+                      {statusIntegracaoEntregas.status === 'not_configured'
+                        ? 'Aguardando configuração'
+                        : statusIntegracaoEntregas.status}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>Provedor</span>
+                    <strong>
+                      {statusIntegracaoEntregas.provider || 'Não selecionado'}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="deliveryIntegrationFlows">
+                  <article>
+                    <h3>Recebimento de pedidos</h3>
+                    <p>Rota preparada para receber pedidos da plataforma.</p>
+                    <code>
+                      {statusIntegracaoEntregas.flows?.receiveOrders?.method}{' '}
+                      {statusIntegracaoEntregas.flows?.receiveOrders?.path}
+                    </code>
+                    <span>Provedor ainda não configurado</span>
+                  </article>
+                  <article>
+                    <h3>Atualização de status</h3>
+                    <p>Rota preparada para publicar mudanças de status.</p>
+                    <code>
+                      {statusIntegracaoEntregas.flows?.publishOrderStatus?.method}{' '}
+                      {statusIntegracaoEntregas.flows?.publishOrderStatus?.path}
+                    </code>
+                    <span>Provedor ainda não configurado</span>
+                  </article>
+                </div>
+
+                <div className="deliveryIntegrationEmpty">
+                  <strong>Nenhum pedido de entrega conectado</strong>
+                  <p>
+                    Os pedidos e as atualizações de status aparecerão aqui
+                    depois que um provedor for escolhido e a integração for
+                    ativada. Nenhum dado de entrega está sendo recebido agora.
+                  </p>
+                </div>
+              </>
+            ) : (
+              <p>Não foi possível carregar o status da integração.</p>
             )}
           </>
         )}

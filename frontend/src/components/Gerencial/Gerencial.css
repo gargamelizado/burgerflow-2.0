@@ -250,6 +250,63 @@
   font-size: 13px;
 }
 
+.deliveryIntegrationSummary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.deliveryIntegrationSummary > div,
+.deliveryIntegrationFlows article,
+.deliveryIntegrationEmpty {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.deliveryIntegrationSummary span,
+.deliveryIntegrationFlows article > span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.deliveryIntegrationSummary strong {
+  color: var(--text-main);
+}
+
+.deliveryIntegrationFlows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.deliveryIntegrationFlows h3,
+.deliveryIntegrationEmpty strong {
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.deliveryIntegrationFlows p,
+.deliveryIntegrationEmpty p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.deliveryIntegrationFlows code {
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 12px;
+}
+
+.deliveryIntegrationEmpty {
+  background: var(--surface);
+}
+
 @media (max-width: 1180px) {
   .gerencialCards {
     grid-template-columns: repeat(2, minmax(220px, 1fr));
@@ -276,6 +333,11 @@
   .gerencialRow,
   .statusFix,
   .senhaInline {
+    grid-template-columns: 1fr;
+  }
+
+  .deliveryIntegrationSummary,
+  .deliveryIntegrationFlows {
     grid-template-columns: 1fr;
   }
 }

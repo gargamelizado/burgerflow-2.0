@@ -427,46 +427,48 @@ export default function PDV({ caixaAberto, onVendaFinalizada }) {
             <p>Nenhum item selecionado.</p>
           ) : (
             <>
-              <table className="pedidoTable">
-                <thead>
-                  <tr>
-                    <th>Produto</th>
-                    <th>Qtd</th>
-                    <th>Subtotal</th>
-                    <th></th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {itensPedido.map((item) => (
-                    <tr key={item.id}>
-                      <td>{item.nome}</td>
-                      <td>
-                        <input
-                          type="number"
-                          min="1"
-                          value={item.quantidade}
-                          onChange={(event) =>
-                            alterarQuantidade(item.id, event.target.value)
-                          }
-                        />
-                      </td>
-                      <td>
-                        R$ {(item.preco * item.quantidade).toFixed(2)}
-                      </td>
-                      <td>
-                        <button
-                          type="button"
-                          className="btnRemoverItem"
-                          onClick={() => removerItem(item.id)}
-                        >
-                          X
-                        </button>
-                      </td>
+              <div className="pedidoTableWrap">
+                <table className="pedidoTable">
+                  <thead>
+                    <tr>
+                      <th>Produto</th>
+                      <th>Qtd</th>
+                      <th>Subtotal</th>
+                      <th></th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+
+                  <tbody>
+                    {itensPedido.map((item) => (
+                      <tr key={item.id}>
+                        <td>{item.nome}</td>
+                        <td>
+                          <input
+                            type="number"
+                            min="1"
+                            value={item.quantidade}
+                            onChange={(event) =>
+                              alterarQuantidade(item.id, event.target.value)
+                            }
+                          />
+                        </td>
+                        <td>
+                          R$ {(item.preco * item.quantidade).toFixed(2)}
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            className="btnRemoverItem"
+                            onClick={() => removerItem(item.id)}
+                          >
+                            X
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               <div className="pedidoTotal">
                 <div className="finalizarTexto">

@@ -57,6 +57,24 @@ npm run preview
 - `/caixa`
 - `/cozinha`
 
+## Experiencia em telas moveis
+
+A interface está recebendo uma adaptação responsiva progressiva para celular e
+tablet:
+
+- navegação inferior para Dashboard, Pedidos, Estoque e Caixa em telas
+  estreitas; o botão **Mais** abre o menu com as demais áreas;
+- menu lateral móvel com rolagem vertical quando seu conteúdo excede a altura
+  da tela;
+- formulários operacionais empilhados e controles com alvos de toque maiores;
+- tabelas extensas com rolagem horizontal por gesto, sem ampliar a página toda;
+- colunas da Cozinha navegáveis horizontalmente em celulares;
+- modais de edição e confirmação adaptados ao formato de painel inferior.
+
+Essa etapa mantém o frontend React e a API existentes. Ela não cria um app
+nativo nem uma PWA, e ainda requer validação dos fluxos autenticados em aparelhos
+físicos antes de uma publicação mobile.
+
 ## Fluxos ativos
 
 - Login com JWT.

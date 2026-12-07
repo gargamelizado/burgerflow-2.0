@@ -1,0 +1,373 @@
+@media (max-width: 760px) {
+  .contentShell input,
+  .contentShell select,
+  .contentShell textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .dashboardPage,
+  .cardapioPage,
+  .pedidosPage,
+  .estoquePage,
+  .caixaPage,
+  .cozinhaPage,
+  .gerencialPage,
+  .pdvPage {
+    min-width: 0;
+  }
+
+  .dashboardHeader,
+  .cardapioHeader,
+  .pedidosHeader,
+  .estoqueHeader,
+  .caixaHeader,
+  .cozinhaHeader,
+  .gerencialHeader {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .cardapioHeader,
+  .dashboardHeader {
+    flex-direction: column;
+  }
+
+  .dashboardHeader h1,
+  .cardapioHeader h1,
+  .pedidosHeader h1,
+  .estoqueHeader h1,
+  .caixaHeader h1,
+  .cozinhaHeader h1,
+  .gerencialHeader h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.15;
+  }
+
+  .dashboardHeader p,
+  .cardapioHeader p,
+  .pedidosHeader p,
+  .estoqueHeader p,
+  .caixaHeader p,
+  .cozinhaHeader p,
+  .gerencialHeader p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .dashboardPage,
+  .gerencialPage {
+    gap: 16px;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboardCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dashboardCard {
+    min-height: 126px;
+    padding: 14px;
+  }
+
+  .dashboardCard strong {
+    font-size: 26px;
+  }
+
+  .dashboardPanel,
+  .pedidosSection,
+  .estoqueSection,
+  .caixaSection,
+  .produtosSection,
+  .pdvProdutos,
+  .pdvPedido,
+  .gerencialSection,
+  .gerencialRestrito {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .pedidosSection,
+  .estoqueSection,
+  .caixaSection,
+  .produtosSection,
+  .gerencialTableWrap {
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pedidosTable,
+  .estoqueTable,
+  .caixaTable,
+  .produtosTable,
+  .gerencialTable {
+    font-size: 14px;
+  }
+
+  .pedidosTable th,
+  .pedidosTable td,
+  .estoqueTable th,
+  .estoqueTable td,
+  .caixaTable th,
+  .caixaTable td,
+  .produtosTable th,
+  .produtosTable td,
+  .gerencialTable th,
+  .gerencialTable td {
+    padding: 10px;
+  }
+
+  .statusSelect {
+    min-height: 44px;
+  }
+
+  .cardapioStats {
+    gap: 6px;
+  }
+
+  .cardapioStats span {
+    min-width: 0;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .cardapioStats strong {
+    font-size: 18px;
+  }
+
+  .cardapioFilters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .cardapioFormEditingModal {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: min(90dvh, 820px);
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+  }
+
+  .cardapioModalHeader h2 {
+    font-size: 21px;
+  }
+
+  .cadastroItemForm .formBlock {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .compositionRow,
+  .compositionEditorRowIngredientes,
+  .compositionEditorRowProdutos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compositionRow > *,
+  .compositionEditorRow > * {
+    min-width: 0;
+  }
+
+  .checkboxGroup {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .caixaSectionHeader,
+  .gerencialSectionHeader {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .caixaInfoGrid,
+  .caixaResumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .caixaFormAbertura,
+  .caixaFormFechamento,
+  .caixaFormMovimento,
+  .gerencialFormInline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gerencialCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gerencialResumoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cozinhaToolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cozinhaFiltros {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cozinhaFiltros .btnFiltro {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .cozinhaBoard {
+    grid-auto-columns: minmax(84vw, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cozinhaColuna {
+    min-height: min(62vh, 580px);
+    scroll-snap-align: start;
+  }
+
+  .pdvLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdvProdutos,
+  .pdvPedido {
+    width: 100%;
+  }
+
+  .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .item {
+    min-width: 0;
+    min-height: 170px;
+    aspect-ratio: auto;
+    padding: 12px 8px;
+    border-radius: 14px;
+  }
+
+  .item h2 {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+  }
+
+  .itemActions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .itemActions button {
+    min-height: 44px;
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+
+  .btnRemoverItem,
+  .btnCriarPedido,
+  .btnSalvarEstoque,
+  .btnEntradaEstoque,
+  .btnSaidaEstoque,
+  .btnAjusteEstoque,
+  .btnAbrirCaixa,
+  .btnFecharCaixa,
+  .btnPrimario,
+  .btnSecundario,
+  .btnPerigo,
+  .btnCozinha {
+    min-height: 44px;
+  }
+
+  .pedidoTableWrap {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pedidoTable {
+    min-width: 430px;
+  }
+
+  .pedidoTable input {
+    min-height: 40px;
+  }
+
+  .finalizarTexto strong {
+    font-size: 21px;
+  }
+
+  .LoginPage {
+    min-height: 100svh;
+    height: auto;
+    padding: 20px 16px;
+  }
+
+  .wrapperLoginPage {
+    width: min(100%, 420px);
+    padding: clamp(22px, 7vw, 36px);
+  }
+
+  .wrapperLoginPage h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    text-align: center;
+  }
+
+  .loginform {
+    width: 100%;
+  }
+
+  .loginform input,
+  .loginform button {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .pdvPopupOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .pdvPopup {
+    width: 100%;
+    max-height: min(90dvh, 820px);
+    overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .pdvPopupActions {
+    flex-wrap: wrap;
+  }
+
+  .pdvPopupActions button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboardCards,
+  .caixaInfoGrid,
+  .caixaResumo,
+  .gerencialResumoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
